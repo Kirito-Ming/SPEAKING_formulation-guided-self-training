@@ -6,6 +6,8 @@ It compares deterministic responses to the unchanged standard request (`D00`)
 before and after adaptation, then reports paired success, rescue, harm, and net
 gain. No Human-speaker rule or routing wrapper is used at deployment.
 
+Chinese instructions: [README.zh-CN.md](README.zh-CN.md).
+
 ## What is included
 
 | Paper term | Release artifact |
@@ -15,7 +17,8 @@ gain. No Human-speaker rule or routing wrapper is used at deployment.
 | trajectory layers | rank-16 LoRA on attention and feed-forward projections, alpha 32 |
 | Transfer | `data/transfer_tasks.parquet`, 300 OpenBookQA + 300 SciQ + 300 DROP |
 | D00 | unchanged standard request compiled by `fgst.tasks.compile_d00` |
-| strict task success | strict `Final answer:` extraction plus source verifier |
+| task success | extracted answer agrees with the source-specific verifier |
+| parseability | the response yields an answer, irrespective of correctness |
 | rescue | base failure and adapted success |
 | harm | base success and adapted failure |
 | net gain | rescue minus harm |
@@ -77,13 +80,18 @@ task. `--batch-size 1` is the conservative default. To verify installation
 quickly, add `--limit 3`; limited runs set `paper_comparable=false` and cannot
 be compared with paper results.
 
+The evaluator uses one answer-extraction rule: it takes the last
+`Final answer:` field when present and otherwise takes the final non-empty
+response line. Parseability means that this rule yields a source-valid answer;
+task success additionally requires benchmark correctness.
+
 Expected full-partition results from the frozen paper run:
 
-| Listener | Evaluations | Base success | Adapted success | Rescue | Harm | Net gain |
-|---|---:|---:|---:|---:|---:|---:|
-| Qwen3-4B | 900 | 43 | 741 | 700 | 2 | +698 |
-| Llama-3.2-3B | 900 | 0 | 533 | 533 | 0 | +533 |
-| Pooled | 1,800 | 43 | 1,274 | 1,233 | 2 | +1,231 |
+| Listener | Evaluations | Base success | Adapted success | Base parseable | Adapted parseable | Rescue | Harm | Net gain |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-4B | 900 | 523 (58.11%) | 748 (83.11%) | 876 (97.33%) | 897 (99.67%) | 244 | 19 | +225 |
+| Llama-3.2-3B | 900 | 131 (14.56%) | 540 (60.00%) | 762 (84.67%) | 889 (98.78%) | 443 | 34 | +409 |
+| Pooled | 1,800 | 654 (36.33%) | 1,288 (71.56%) | 1,638 (91.00%) | 1,786 (99.22%) | 687 | 53 | +634 |
 
 Exact generation can depend on GPU kernels and software revisions. The pinned
 environment, deterministic decoding, asset hashes, and row-level outputs make
@@ -111,9 +119,10 @@ PY
 ```
 
 `conditional_rescue` divides rescue by base failures. `conditional_harm`
-divides harm by base successes and is `null` when there are no base successes,
-as in the Llama transfer result. Unconditional rescue and harm rates divide by
-all evaluations. Parseability is recorded separately from correctness.
+divides harm by base successes and is `null` only when that denominator is
+zero. Unconditional rescue and harm rates divide by all evaluations.
+Parseability is reported separately because an extractable answer is not
+necessarily correct.
 
 ## Reproducibility boundary
 

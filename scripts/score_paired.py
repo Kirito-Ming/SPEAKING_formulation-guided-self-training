@@ -37,8 +37,6 @@ def main() -> None:
         task = tasks.loc[task_id]
         base_success, base_parseable = verify(task.source_id, base[task_id]["output_text"], task.gold_verifier_payload)
         adapted_success, adapted_parseable = verify(task.source_id, adapted[task_id]["output_text"], task.gold_verifier_payload)
-        permissive_base_success, permissive_base_parseable = verify(task.source_id, base[task_id]["output_text"], task.gold_verifier_payload, permissive=True)
-        permissive_adapted_success, permissive_adapted_parseable = verify(task.source_id, adapted[task_id]["output_text"], task.gold_verifier_payload, permissive=True)
         transition = "rescue" if not base_success and adapted_success else "harm" if base_success and not adapted_success else "success_preserved" if base_success else "failure_persisted"
         paired.append({
             "task_id": task_id,
@@ -50,10 +48,6 @@ def main() -> None:
             "adapted_success": adapted_success,
             "base_parseable": base_parseable,
             "adapted_parseable": adapted_parseable,
-            "permissive_base_success": permissive_base_success,
-            "permissive_adapted_success": permissive_adapted_success,
-            "permissive_base_parseable": permissive_base_parseable,
-            "permissive_adapted_parseable": permissive_adapted_parseable,
             "transition": transition,
         })
 

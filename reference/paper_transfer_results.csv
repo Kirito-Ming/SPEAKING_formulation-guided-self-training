@@ -1,3 +1,4 @@
-n,base_success,student_success,rescue,harm,net,new_complete_failure,conditional_rescue,preservation_harm,natural_delta,strict_parse,permissive_parse,permissive_success,format_only_rescue,model
-900.0,43.0,741.0,700.0,2.0,698.0,0.0,0.9235924932975872,0.0465116279069767,0.7755555555555556,0.9766666666666668,0.9966666666666668,0.8311111111111111,457.0,qwen
-900.0,0.0,533.0,533.0,0.0,533.0,0.0,0.7439222042139384,,0.5922222222222222,0.9388888888888888,0.9877777777777778,0.6,92.0,llama
+listener,evaluations,base_success,adapted_success,base_parseable,adapted_parseable,rescue,harm,net_gain
+Qwen3-4B,900,523,748,876,897,244,19,225
+Llama-3.2-3B,900,131,540,762,889,443,34,409
+Pooled,1800,654,1288,1638,1786,687,53,634

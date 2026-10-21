@@ -5,15 +5,10 @@ import re
 from typing import Any
 
 
-def strict_final(text: str) -> tuple[str, bool]:
+def extract_final_answer(text: str) -> tuple[str, bool]:
     matches = re.findall(r"final answer\s*:\s*([^\n]+)", str(text), flags=re.I)
-    return (matches[-1].strip(), True) if matches else ("", False)
-
-
-def permissive_final(text: str) -> tuple[str, bool]:
-    final, parsed = strict_final(text)
-    if parsed:
-        return final, True
+    if matches:
+        return matches[-1].strip(), True
     lines = [line.strip() for line in str(text).splitlines() if line.strip()]
     return (lines[-1], True) if lines else ("", False)
 
@@ -22,9 +17,9 @@ def _norm(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", value.lower()))
 
 
-def verify(source_id: str, output_text: str, gold_payload: str | dict[str, Any], permissive: bool = False) -> tuple[bool, bool]:
+def verify(source_id: str, output_text: str, gold_payload: str | dict[str, Any]) -> tuple[bool, bool]:
     gold = json.loads(gold_payload) if isinstance(gold_payload, str) else gold_payload
-    final, parsed = permissive_final(output_text) if permissive else strict_final(output_text)
+    final, parsed = extract_final_answer(output_text)
     if not parsed:
         return False, False
     expected = str(gold["answer"])

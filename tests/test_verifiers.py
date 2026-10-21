@@ -1,10 +1,9 @@
 from fgst.verifiers import verify
 
 
-def test_multiple_choice_requires_final_answer():
+def test_multiple_choice_accepts_final_field_or_last_line():
     assert verify("openbookqa", "Reasoning. Final answer: C", {"answer": "C"}) == (True, True)
-    assert verify("openbookqa", "C", {"answer": "C"}) == (False, False)
-    assert verify("openbookqa", "C", {"answer": "C"}, permissive=True) == (True, True)
+    assert verify("openbookqa", "C", {"answer": "C"}) == (True, True)
 
 
 def test_drop_normalized_exact_or_f1():

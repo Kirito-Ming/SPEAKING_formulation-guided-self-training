@@ -1,10 +1,12 @@
 {
-  "release": "formulation-guided-self-training-minimal-v1",
+  "release": "formulation-guided-self-training-v1.1",
+  "manuscript": "Reallocating communicative effort improves small language model reliability",
   "paper_alignment": {
-    "article": "docs/sn-article.tex",
-    "supplement": "docs/supplementary-information.tex",
+    "article": "sn-article.tex",
+    "supplement": "supplementary-information.tex",
     "evaluation_partition": "Transfer",
-    "deployment_view": "D00"
+    "deployment_view": "D00",
+    "adapter_type": "rank-16 LoRA (alpha=32)"
   },
   "assets": [
     {
@@ -31,6 +33,11 @@
       "path": "reference/paper_transfer_results.csv",
       "bytes": 230,
       "sha256": "e2419cbfad68c813b3e74dc8156690a9649da070bf8485ac5a501bc9f97d918a"
+    },
+    {
+      "path": "reference/paper_transfer_semantic_results.csv",
+      "bytes": 595,
+      "sha256": "c33edb37bba37e99e1de564936c6bdb93aa6dae86769bd2f892192a4d3ca5723"
     }
   ]
 }

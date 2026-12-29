@@ -13,6 +13,7 @@ EXPECTED = {
     "weights/qwen3_4b/adapter_state.safetensors": "f31ab7538184cbbc834acb62c6d8e5202f19b03b79905f6d34028673206deacb",
     "weights/llama_3_2_3b/adapter_state.safetensors": "604c0ee20f141842687c7a134fc069952171554292c8aa9055ccb1fb652f47f2",
     "reference/paper_transfer_results.csv": "e2419cbfad68c813b3e74dc8156690a9649da070bf8485ac5a501bc9f97d918a",
+    "reference/paper_transfer_semantic_results.csv": "c33edb37bba37e99e1de564936c6bdb93aa6dae86769bd2f892192a4d3ca5723",
 }
 
 

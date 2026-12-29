@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "formulation-guided-self-training"
-version = "1.0.0"
-description = "Minimal inference reproduction for formulation-guided self-training"
+version = "1.1.0"
+description = "Inference reproduction and statistical/semantic evaluation for formulation-guided self-training"
 requires-python = ">=3.10,<3.13"
 dependencies = [
   "accelerate==1.10.1",

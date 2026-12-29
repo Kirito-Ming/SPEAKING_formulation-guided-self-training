@@ -1,0 +1,10 @@
+listener,source,evaluations,base_semantic,adapted_semantic,gain,loss,delta_pp,ci95_low_pp,ci95_high_pp,mcnemar_p
+Qwen3-4B,Pooled,900,706,770,82,18,7.11,5.00,9.33,6.15e-11
+Qwen3-4B,DROP,300,177,230,58,5,17.67,,,1.66e-12
+Qwen3-4B,OpenBookQA,300,246,255,19,10,3.00,,,0.136
+Qwen3-4B,SciQ,300,283,285,5,3,0.67,,,0.727
+Llama-3.2-3B,Pooled,900,531,618,159,72,9.67,6.33,12.89,1.03e-08
+Llama-3.2-3B,DROP,300,123,174,68,17,17.00,,,2.18e-08
+Llama-3.2-3B,OpenBookQA,300,175,196,61,40,7.00,,,0.046
+Llama-3.2-3B,SciQ,300,233,248,30,15,5.00,,,0.036
+Pooled,Pooled,1800,1237,1388,241,90,8.39,6.44,10.33,4.65e-17

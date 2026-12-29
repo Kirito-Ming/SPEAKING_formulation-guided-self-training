@@ -11,7 +11,7 @@ import pandas as pd
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from fgst.lora import load_trajectory_layers
+from fgst.lora import load_lora_adapters
 from fgst.tasks import render_d00
 
 
@@ -52,7 +52,7 @@ def main() -> None:
     )
     adapter_manifest = None
     if args.condition == "adapted":
-        adapter_manifest = load_trajectory_layers(model, args.adapter)
+        adapter_manifest = load_lora_adapters(model, args.adapter)
     model.eval()
 
     tasks = pd.read_parquet(args.tasks).sort_values("task_id")

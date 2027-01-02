@@ -12,7 +12,7 @@ The repository's Apache-2.0 license does not replace upstream terms.
 
 `data/transfer_tasks.parquet` is a frozen research evaluation subset derived
 from those three datasets. It must not be relicensed as Apache-2.0. The LoRA
-trajectory layers are derived for use with their named base models; users and
+adapters are derived for use with their named base models; users and
 distributors must comply with the applicable base-model terms.
 
 The links and license labels above were checked on 2026-09-23. Recheck them

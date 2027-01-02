@@ -29,7 +29,7 @@ Chinese instructions: [README.zh-CN.md](README.zh-CN.md).
 | rescue / harm | base failure $\to$ adapted success / base success $\to$ adapted failure |
 
 Both listeners use the development-selected Pareto-filtered runs reported in the
-paper (screened across recipes C1--C8 and Pareto coreset retention fractions
+paper (screened across recipes C1 and C3--C8 and Pareto coreset retention fractions
 25%, 50%, 75% and 100% on an independent 1,800-task development split).
 Selection retained 2,232 of 4,464 eligible trajectories for Qwen3-4B (50%,
 recipe `C6`, dev accuracy 75.22% vs 32.00% for the D00 sampling control `C1` and
